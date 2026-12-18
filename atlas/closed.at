@@ -1,0 +1,10 @@
+<groups.at
+<parabolics.at
+set G=E8_s
+set B=distinguished_fiber(G)
+prints("BEGIN|",#B)
+for i:8 do prints("ROOT|",i,"|",root(root_datum(G),i),"|",coroot(root_datum(G),i)) od
+for b in B do assert(length(b)=0 and #support(b)=0,"not closed"); prints("B|",#b,"|",for j:8 do #(status(j,b)=3) od,"|",for j:8 do #cross(j,b) od,"|",for j:8 do #maximal([j],b) od) od
+for m:255 do let S=[int]:set_bit_positions(m) then mx=for b in B do maximal(S,b) od in prints("F|",m,"|",for x in mx do #x od,"|",for x in mx do to_bitset(support(x)) od,"|",rho_u(Parabolic:(S,B[0]))) od
+prints("END|",#B)
+quit

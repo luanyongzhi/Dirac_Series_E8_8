@@ -1,0 +1,13 @@
+<groups.at
+<parabolics.at
+set g=E8_s
+set pw=[1,2,4,8,16,32,64,128]
+set kin(int k)=void:
+ let xx=KGB(g,k) in
+ let X=involution(xx),ss=support(xx) in
+ let S=sum(for i in ss do pw[i] od) in
+ prints("X|",k,"|",S,"|",for j:8 do X*(vec:for i:8 do #(i=j) od) od)
+prints("KSTART|",#KGB(g))
+void: for j:#KGB(g) do kin(j) od
+prints("KEND|",#KGB(g))
+quit

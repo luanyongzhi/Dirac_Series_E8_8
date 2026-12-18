@@ -1,0 +1,31 @@
+<groups.at
+<parabolics.at
+<parameters.at
+<translate.at
+set g=E8_s
+set gd=dual(inner_class(g))
+set rr=rho(g)
+set e=[(0,2),(1,3),(2,3),(3,4),(4,5),(5,6),(6,7)]
+set rec (int b)=void:
+ let bb=block(g,real_form(gd,b))
+ in (prints("START|",b,"|",#bb);
+ for j:#bb do
+   let W=for i:8 do status(i,bb,j)>=4 od in
+   if all(for (i,k) in e do not (W[i] and W[k]) od)
+   then let (xx,yy)=element(bb,j) in
+    if #support(xx)=8 then
+      let pp=parameter(xx,yy,rr), target=ratvec: for i:8 do if W[i] then 0 else 1 fi od in
+      assert(is_final(pp) and infinitesimal_character(pp)=rr and #x(pp)=#xx,"regular pair mismatch");
+      assert(all(for i:8 do W[i]!=is_descent(i,pp) od),"tau mismatch");
+      let Q=T_irr(pp,target) in
+      assert(#Q=1,"translation count mismatch");
+      let q=first_param(Q) in
+      assert(Q[q].int_part=1 and Q[q].s_part=0 and is_final(q) and not is_zero(q) and infinitesimal_character(q)=target and #x(q)=#xx,"translation identity mismatch");
+      prints("ROW|",b,"|",j,"|",#x(q),"|",lambda(q),"|",nu(q),"|",infinitesimal_character(q))
+    else () fi
+   else () fi
+ od;prints("END|",b,"|",#bb))
+void: for b:3 do rec(b) od
+prints("CENSUS_END")
+
+quit

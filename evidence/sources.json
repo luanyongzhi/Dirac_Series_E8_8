@@ -1,0 +1,54 @@
+{
+  "group": "E8_s",
+  "census_build": "atlasofliegroups-b485f769790e10ac036d8ec8d61e7b39a19562b3",
+  "census_binary": "59d3c35adb506343275d017f107a79d9104701f3ded6a00fec62ff6f73dfe221",
+  "native_transcript_hashes": {
+    "theta.json": "4da82df7b19527c065fa12f997621ca1e2ddf29f083392a5f316fc287bc24156",
+    "b0_0_1.json": "47dd0cd71e1f7d81003ffd98a716adec4e8600870a46814978e9ee4f9239e9ee",
+    "b1_0_73410.json": "1adad7ccbedf5ae451af4251d225dd4d8e8ddae51a5025204129fb1f7a7148ad",
+    "b2_0_80000.json": "1348508e8a4878c051fad3a1854e05e1e05f2b9ceed3612464b5a1f2768b2356",
+    "b2_160000_240000.json": "afb8fbb75154a631c31b78a466e5c021aedcf9db56e9f5a2751ca1b46dd1e1ac",
+    "b2_240000_320000.json": "7c4601e8390421c0932d5366712204f4a7b460ce02c167fa1042b2a41dbbba30",
+    "b2_320000_400000.json": "c43bb7701e24324856f395ebf3e198746f3bed822372e3042a043056a7a14202",
+    "b2_400000_453060.json": "50f5136ed1ca2669ec2f68f57d67c7c7c96683f9198066fd3249d5c8902ed52c",
+    "b2_80000_160000.json": "c2ae5fe2fd775a379c7dcb2016d7ca22ac37ecadf8bb6408417079ec3b4d8050"
+  },
+  "Miller_input": "candidate_for_all_unitary_alcoves.at",
+  "Miller_sha256": "9641d48350b52d9977d718dd49f0ab33cb145bbe9ede93663dfb0b3ad8cad919",
+  "Miller_rows": 3075281,
+  "unitarity": "https://liegroups.org/unitary-dual.html",
+  "accessed": "2026-12-17 14:11 UTC",
+  "reproduction": {
+    "software": "Atlas 2.0",
+    "axis": "2.1",
+    "url": "https://liegroups.org/software.html",
+    "source_commit": "936c9b4ac949cf5955537f8dbd23bbf173586ad5",
+    "binary_sha256": "6f8f98aa0a0a81031e33a4a9a708f96f392df3fc98f217f7514fac270931fffb",
+    "script_count": 251,
+    "scripts_sha256": "c4e2269a3752e27f46a86d23308226ec8256bdf41799a6578c166752ce8bfc3f"
+  },
+  "original_levi_branches": {
+    "atlas_version": "1.2",
+    "binary_sha256": "c86bdda2af3990ce8862cf35dcbf46183ddcb031dc556c331108e5cf143e0a3c",
+    "positive_interiors": 3853
+  },
+  "atlas20_recheck": {
+    "regular": 526471,
+    "positive_levi_branches": 3853,
+    "ordinary_and_form_sha256": "3a3e854bdb88feeb66b4e01111e3869bb6a287d0f8d0f1aaac3a41d8bfbfd323",
+    "involutions": 320206,
+    "gradings": 320206,
+    "proper_sign_pairs": 29673,
+    "full_sign_pairs": 169,
+    "projection_program": "src/restrict.cpp",
+    "projection_source_sha256": "50f1cf0cdaf32d0db0290e5c83d696b6a99a01e904b65ecfff93abf5309af16a",
+    "projection_check": {
+      "proper": "2fa18060f5de81bb12b9b3a64a37fd1ac023e51776b65fb85ece23126fbf0d84",
+      "full": "6f9463d498f784a78b05be9f945d984f0403267aa34dcc3a1676c48eee8ed49a"
+    },
+    "flag_fibers": 33613,
+    "lowest_sets": 130393,
+    "lowest_types": 265088
+  },
+  "repository": "https://github.com/luanyongzhi/Dirac_Series_E8_8"
+}

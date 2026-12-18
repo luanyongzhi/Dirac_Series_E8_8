@@ -1,0 +1,28 @@
+<groups.at
+<parabolics.at
+<parameters.at
+set g=E8_s
+set gd=dual(inner_class(g))
+set rr=rho(g)
+set pw=[1,2,4,8,16,32,64,128]
+set audit_regular(int b,int start,int stop)=void:
+ let bb=block(g,real_form(gd,b)) in
+ (prints("START|",b,"|",#bb,"|",start,"|",stop);
+  for k:stop-start do
+   let j=k+start in
+   let (xx,yy)=element(bb,j) in
+   let pp=parameter(xx,yy,rr),ss=support(xx) in
+   assert(is_final(pp) and not is_zero(pp) and infinitesimal_character(pp)=rr and #x(pp)=#xx,"rho identity mismatch");
+   let S=sum(for i in ss do pw[i] od),
+       U=sum(for i:8 do if is_descent(i,pp) then 0 else pw[i] fi od),
+       V=sum(for i:8 do if status(i,bb,j)<4 then 0 else pw[i] fi od)
+   in assert(U=V,"block and native descent mismatch");
+      prints("REG|",b,"|",j,"|",#xx,"|",S,"|",U,"|",V,"|",lambda(pp),"|",nu(pp))
+  od;
+  prints("END|",b,"|",start,"|",stop))
+
+void: audit_regular(0,0,1)
+void: audit_regular(1,0,73410)
+void: audit_regular(2,0,453060)
+prints("AUDIT_COMPLETE")
+quit

@@ -1,0 +1,11 @@
+<groups.at
+<parameters.at
+set G=E8_s
+set r=rho(G)
+set dump_torus(int k)=void:
+  let a=KGB(G,k) in
+  prints("TF|",k,"|",torus_factor(a),"|",involution(a)*r)
+prints("TF_BEGIN|",#KGB(G))
+void: for i:#KGB(G) do dump_torus(i) od
+prints("TF_END")
+quit

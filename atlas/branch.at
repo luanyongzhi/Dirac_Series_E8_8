@@ -1,0 +1,35 @@
+<groups.at
+<representations.at
+<induction.at
+<hermitian.at
+<K_highest_weights.at
+<K_types.at
+set G=E8_s
+set verify78(int num,int id,[int] J,[int] M,vec a,vec lm,vec n2,int h)=void:
+  let xx=KGB(G,id),rr=rho(G)
+  then p=parameter(xx,lm/1,n2/2),mx=#maximal(J,xx)
+  then b=find(M,mx)
+  then bb=KGB(G,b)
+  then P=Parabolic:(J,bb)
+  then L=Levi(P)
+  then z=parameter(inverse_embed_KGB(xx,L),lm-rr+rho(L),nu(p)), x0=inverse_embed_KGB(bb,L)
+  in
+  assert(is_final(p) and is_standard(p) and not is_zero(p) and #x(p)=id and infinitesimal_character(p)=a,"parameter");
+  assert(parabolic_is_theta_stable(P) and goodness(z,G)="Good" and #maximal(P)=mx,"fiber");
+  assert(is_final(z) and not is_zero(z) and is_standard(z) and embed_KGB(x0,G)=bb and #embed_KGB(x(z),G)=id,"embedding");
+  assert(infinitesimal_character(z)=a-rr+rho(L) and parameter(embed_KGB(x(z),G),lambda(z)+rr-rho(L),nu(z))=p,"round trip");
+  prints("HEAD|",num,"|",id,"|",a,"|",lambda(p),"|",nu(p),"|",mx,"|",b,"|",#x0,"|",z,"|",h,"|",rho_ci(x0));
+  if is_hermitian(z) then
+    let form=hermitian_form_irreducible(z) in
+    if is_pure(form) then
+     let B=branch(form,h),U=branch_irr(z,h) in
+       prints("PURE|",num,"|",#U,"|",#B);
+       for c@t in U do
+         let mu=highest_weight_one(t,x0).mu,r=int_part(c),j=int_part(B[t]),k=s_part(B[t]) in
+         assert(j+k=r and r>0 and height(t)<=h,"direct multiplicity");
+         prints("K|",num,"|",mu,"|",height(t),"|",j,"|",k,"|",r)
+       od
+    else prints("MIXED|",num,"|",#form) fi
+  else prints("NOTHERMITIAN|",num) fi;
+  prints("READY|",num,"|",elapsed_ms())
+

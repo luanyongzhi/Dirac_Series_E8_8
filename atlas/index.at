@@ -1,0 +1,12 @@
+<groups.at
+<dirac_index.at
+set dv = false
+set G0=E8_s
+prints("E8BEGIN|", e8_run_i, "|", line_id, "|", #x(e8_run_p))
+set e8_run_di = dirac_index_irr(e8_run_p)
+void: for c@q in e8_run_di do
+  prints("E8TERM|", c.split_as_int, "|", q.highest_weight.mu,
+    "|", q.fundamental_weight_coordinates, "|", q.dimension)
+od
+prints("E8END|", e8_run_i, "|", #e8_run_di)
+quit
